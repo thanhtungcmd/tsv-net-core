@@ -8,6 +8,7 @@ namespace TSVNET.Services
     public interface IUsersService
     {
         Task<List<User>> GetAllUsers(string? companyCode, int? pageNumber, int? pageSize);
+        Task<User> CreateUser(User user);
     }
 
     public class UsersService: IUsersService
@@ -37,6 +38,20 @@ namespace TSVNET.Services
             }
 
             return await query.ToListAsync();
+        }
+
+        public async Task<User> CreateUser(User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user));
+            }
+            user.CreatedAt = DateTime.UtcNow;
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+
+            return user;
         }
 
     }
