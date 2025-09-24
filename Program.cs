@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -64,6 +63,9 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
+
+// Auto Mapper Configurations
+builder.Services.AddAutoMapper(typeof(ModelMappingProfile));
 
 // Interface and Service
 builder.Services.AddScoped<IUsersService, UsersService>();

@@ -47,6 +47,7 @@ namespace TSVNET.Services
                 throw new ArgumentNullException(nameof(user));
             }
             user.CreatedAt = DateTime.UtcNow;
+            user.UpdatedAt = DateTime.UtcNow;
 
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
