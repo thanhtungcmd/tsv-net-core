@@ -1,0 +1,6 @@
+@TSVNET_HostAddress = http://localhost:5192
+
+GET {{TSVNET_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
