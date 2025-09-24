@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using TSVNET.Configs;
+using TSVNET.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -62,6 +63,9 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
+
+// Interface and Service
+builder.Services.AddScoped<IUsersService, UsersService>();
 
 var app = builder.Build();
 

@@ -22,7 +22,7 @@ namespace TSVNET.Controllers
             _context = context;
         }
 
-        [HttpPost("login")]
+        [HttpPost]
         public IActionResult Login([FromBody] LoginRequest request)
         {
             var user = _context.Users.SingleOrDefault(u => u.Id == request.Id );
